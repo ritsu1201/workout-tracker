@@ -1,11 +1,9 @@
-import { useParams } from "react-router";
 import { UserContext } from "../context/UserContext";
 import { useContext } from "react";
 import "../css/Home.css";
 
 export default function Home() {
-  const { userId } = useParams();
-  const { loginUser, setLoginUser } = useContext(UserContext);
+  const { loginUser} = useContext(UserContext);
   return (
     <header className="home-header">
       {loginUser === null ? (

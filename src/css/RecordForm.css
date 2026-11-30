@@ -1,0 +1,258 @@
+/* 記録カード */
+.record-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 22px;
+  min-height: 155px;
+  background-color: #172235;
+  border: 1px solid #29374d;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.record-card:hover {
+  border-color: #456080;
+  transform: translateY(-2px);
+}
+
+/* 上段：ラベルとメッセージ */
+.record-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.record-card-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transform: translateX(15px) translateY(-15px);
+}
+
+/* メッセージ */
+.record-message {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transform: translateX(-25px);
+}
+
+/* 中段：種目名と重量・回数 */
+.record-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.record-card-content h3 {
+  margin: 0;
+  color: hsl(210, 40%, 96%);
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  transform: translateX(15px);
+}
+
+/* 重量・回数 */
+.record-card-weight-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transform: translateX(-30px);
+}
+
+.record-card-weight-value > span:first-child {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #60a5fa;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.record-card-weight-value small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.record-card-rep {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-left: 4px;
+}
+
+.record-card-rep strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #f1f5f9;
+}
+
+.record-card-rep small {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* メッセージカラー */
+.first-color {
+  color: #60a5fa;
+}
+
+.great-color {
+  color: #fbbf24;
+}
+
+.going-color {
+  color: #4ade80;
+}
+
+.trying-color {
+  color: #fb923c;
+}
+
+/* 操作ボタン */
+.record-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.record-card-actions button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.record-edit-button {
+  background-color: #1e3a5f;
+  color: #93c5fd;
+}
+
+.record-edit-button:hover {
+  background-color: #284c77;
+}
+
+.record-delete-button {
+  background-color: #44232e;
+  color: #fca5a5;
+}
+
+.record-delete-button:hover {
+  background-color: #632d3b;
+}
+/* =================================
+   PERSONAL BEST CARD
+================================= */
+
+/* BESTカード本体 */
+.best-card {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #252a38 0%, #292b37 45%, #302b28 100%);
+
+  border: 1px solid #a9853e;
+
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 90, 0.12),
+    0 5px 20px rgba(212, 175, 90, 0.1),
+    inset 0 0 30px rgba(212, 175, 90, 0.04);
+
+  transition: 0.25s;
+}
+
+/* 上部のゴールドライン */
+.best-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c69b45,
+    #ffe6a3,
+    #c69b45,
+    transparent
+  );
+}
+
+/* ホバー */
+.best-card:hover {
+  border-color: #e6bd69;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 130, 0.2),
+    0 8px 28px rgba(212, 175, 90, 0.2),
+    inset 0 0 35px rgba(212, 175, 90, 0.07);
+}
+
+/* BESTメッセージ */
+.best-color {
+  color: #f5cb72;
+
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  text-shadow:
+    0 0 8px rgba(245, 203, 114, 0.35),
+    0 0 18px rgba(245, 203, 114, 0.15);
+}
+
+/* BESTカードの重量 */
+.best-card .record-card-weight-value > span:first-child {
+  color: #f5cb72;
+
+  text-shadow: 0 0 12px rgba(245, 203, 114, 0.25);
+}
+
+/* BESTカードの種目名 */
+.best-card .record-card-content h3 {
+  color: #fff4d6;
+}
+/* スマホ対応 */
+@media (max-width: 500px) {
+  .record-card {
+    padding: 22px 18px;
+    gap: 17px;
+  }
+
+  .record-card-content h3 {
+    font-size: 22px;
+  }
+
+  .record-card-weight-value > span:first-child {
+    font-size: 1.9rem;
+  }
+
+  .record-card-rep {
+    font-size: 0.8rem;
+  }
+
+  .record-card-rep strong {
+    font-size: 20px;
+  }
+
+  .record-message {
+    font-size: 16px;
+  }
+}

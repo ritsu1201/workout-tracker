@@ -9,7 +9,7 @@ export default function IsRegister() {
   // ユーザー名が重複した場合画面を更新して警告を出したいので
   const [isUserNameTaken, setIsUserNameTaken] = useState(false);
   const navigate = useNavigate();
-  const { users, setUsers, loginUser, setLoginUser } = useContext(UserContext);
+  const { users, setUsers, setLoginUser } = useContext(UserContext);
 
   function userNameInput(e) {
     return setUserName(e.target.value.replace(/[ 　]/g, ""));
@@ -69,17 +69,22 @@ export default function IsRegister() {
                 setIsUserNameTaken(true);
               } else {
                 // ログインユーザーを取得してloginUserに代入したいので追加するユーザー情報を変数に代入
-                const NewUser = { id: crypto.randomUUID(), userName, password };
+                const NewUser = {
+                  userId: crypto.randomUUID(),
+                  userName,
+                  password,
+                };
                 // Reactの再レンダリングを待たずに最新のusersを保存したいので変数に代入
                 const NewUsers = [...users, NewUser];
                 //   Reactに変更を知らせる。
                 // 更新用関数はReactに変更を知らせる役割で戻り値はundefind
                 setUsers(NewUsers);
                 // ログインユーザーを入れる
+                console.log(NewUser);
                 setLoginUser(NewUser);
                 localStorage.setItem("LoginUser", JSON.stringify(NewUser));
                 localStorage.setItem("users", JSON.stringify(NewUsers));
-                navigate(`/home/${NewUser.id}`);
+                navigate("/home");
               }
             }}
             disabled={userName.trim() === "" || password.trim() === ""}

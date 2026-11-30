@@ -9,7 +9,7 @@ export default function Login() {
   // アカウントが見つからなかった時に画面を更新したい
   const [isAccountNotFound, setIsAccountNotFound] = useState(false);
   const navigate = useNavigate();
-  const { users, setUsers, loginUser, setLoginUser } = useContext(UserContext);
+  const { users, setLoginUser } = useContext(UserContext);
 
   function userNameInput(e) {
     return setUserName(e.target.value.replace(/[ 　]/g, ""));
@@ -65,9 +65,10 @@ export default function Login() {
               });
 
               if (user) {
+                console.log(user);
                 setLoginUser(user);
                 localStorage.setItem("LoginUser", JSON.stringify(user));
-                navigate(`/home/${user.id}`);
+                navigate("/home");
               } else {
                 setIsAccountNotFound(true);
               }

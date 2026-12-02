@@ -14,6 +14,9 @@ export default function Header({ location, open, setOpen }) {
   } else if (location.pathname.startsWith("/record")) {
     pageTitle = "TRAINING RECORD";
     titleClass = "header-title record-title";
+  } else if (location.pathname.startsWith("/detail")) {
+    pageTitle = "RECORD DETAIL";
+    titleClass = "header-title detail-title";
   } else {
     pageTitle = "ACCOUNT";
     titleClass = "header-title account-title";

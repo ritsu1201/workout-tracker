@@ -1,4 +1,6 @@
+import { useState } from "react";
 import "../css/RecordForm.css";
+import MemoForm from "./MemoForm";
 
 export default function RecordForm({
   item,
@@ -27,6 +29,9 @@ export default function RecordForm({
     message = "KEEP TRYING!";
     messageColor = "trying-color";
   }
+
+  const [modal, setModal] = useState(false);
+  const [text, setText] = useState("");
 
   return (
     <div className={`record-card ${isBest ? "best-card" : ""}`}>
@@ -67,7 +72,26 @@ export default function RecordForm({
         >
           DELETE
         </button>
+        <button
+          className={`record-memo-button ${item.memo ? "has-memo" : ""}`}
+          onClick={() => {
+            setText(item.memo || "");
+            setModal(true);
+          }}
+        >
+          <span className="memo-icon">✎</span>
+          {item.memo === "" ? "メモを追加" : "メモを編集"}
+          <span className="memo-arrow">→</span>
+        </button>
       </div>
+      {modal && (
+        <MemoForm
+          item={item}
+          setModal={setModal}
+          text={text}
+          setText={setText}
+        />
+      )}
     </div>
   );
 }

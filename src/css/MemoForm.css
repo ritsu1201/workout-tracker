@@ -1,0 +1,317 @@
+.memo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.memo-modal {
+  width: 100%;
+  max-width: 480px;
+  padding: 30px;
+
+  background: #17191e;
+  border: 1px solid #30343d;
+  border-radius: 18px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  animation: memoAppear 0.2s ease;
+}
+
+.memo-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 28px;
+}
+
+.memo-subtitle {
+  display: block;
+  margin-bottom: 7px;
+
+  color: #9299a6;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.memo-modal-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+}
+
+.memo-close-button {
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 50%;
+  background: #252932;
+
+  color: #aeb4c0;
+  font-size: 1.4rem;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.memo-close-button:hover {
+  background: #353b46;
+  color: #ffffff;
+}
+
+.memo-exercise-name {
+  margin-bottom: 25px;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #30343d;
+
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.memo-input-area label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #aeb4c0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.memo-input-area textarea {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  padding: 15px;
+
+  resize: vertical;
+
+  border: 1px solid #353b46;
+  border-radius: 10px;
+  outline: none;
+
+  background: #20232b;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.7;
+
+  transition: border-color 0.2s;
+}
+
+.memo-input-area textarea::placeholder {
+  color: #747b88;
+}
+
+.memo-input-area textarea:focus {
+  border-color: #788da9;
+}
+
+.memo-character-count {
+  margin-top: 8px;
+
+  color: #747b88;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.memo-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.memo-cancel-button,
+.memo-save-button {
+  padding: 11px 20px;
+
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.memo-cancel-button {
+  border: 1px solid #3a3f49;
+  background: transparent;
+  color: #aeb4c0;
+}
+
+.memo-cancel-button:hover {
+  background: #292d36;
+  color: #ffffff;
+}
+
+.memo-save-button {
+  border: 1px solid #7188a7;
+  background: #7188a7;
+  color: #ffffff;
+}
+
+.memo-save-button:hover:not(:disabled) {
+  background: #849bb9;
+}
+
+.memo-save-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.delete-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.delete-confirm-modal {
+  width: 100%;
+  max-width: 350px;
+  padding: 30px 25px;
+
+  text-align: center;
+
+  background: #1b1e25;
+  border: 1px solid #393d47;
+  border-radius: 16px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.delete-confirm-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+  background: rgba(220, 85, 85, 0.12);
+
+  color: #e47777;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.delete-confirm-modal h3 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.delete-confirm-modal p {
+  margin: 0;
+
+  color: #d0d3da;
+  font-size: 0.9rem;
+}
+
+.delete-confirm-modal .delete-confirm-description {
+  margin-top: 8px;
+
+  color: #858c99;
+  font-size: 0.75rem;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+.delete-confirm-actions button {
+  min-width: 110px;
+  padding: 11px 15px;
+
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-confirm-cancel {
+  border: 1px solid #414650;
+  background: transparent;
+  color: #b4bac5;
+}
+
+.delete-confirm-cancel:hover {
+  background: #30343d;
+  color: #ffffff;
+}
+
+.delete-confirm-submit {
+  border: 1px solid #b95757;
+  background: #b95757;
+  color: #ffffff;
+}
+
+.delete-confirm-submit:hover {
+  background: #d16666;
+}
+@keyframes memoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .memo-modal {
+    padding: 23px 20px;
+  }
+
+  .memo-modal-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .memo-actions {
+    gap: 8px;
+  }
+
+  .memo-cancel-button,
+  .memo-save-button {
+    padding: 11px 15px;
+  }
+}

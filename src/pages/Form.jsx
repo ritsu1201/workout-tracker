@@ -141,6 +141,7 @@ export default function Form() {
                       name,
                       weight,
                       rep,
+                      memo: "",
                     },
                     ...record,
                   ];

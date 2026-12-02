@@ -57,6 +57,7 @@
   font-weight: 700;
   overflow-wrap: anywhere;
   transform: translateX(15px);
+  max-width: 160px;
 }
 
 /* 重量・回数 */
@@ -124,16 +125,22 @@
 /* 操作ボタン */
 .record-card-actions {
   display: flex;
-  gap: 8px;
+  justify-content: flex-end;
+  gap: 20px;
 }
 
 .record-card-actions button {
-  flex: 1;
-  padding: 10px 12px;
+  flex: 0 0 auto;
+  min-width: 76px;
+  padding: 7px 12px;
+
   border: 1px solid transparent;
   border-radius: 6px;
-  font-size: 11px;
+
+  font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.04em;
+
   cursor: pointer;
   transition: 0.2s;
 }
@@ -154,8 +161,7 @@
 
 .record-delete-button:hover {
   background-color: #632d3b;
-}
-/* =================================
+} /* =================================
    PERSONAL BEST CARD
 ================================= */
 
@@ -229,6 +235,101 @@
 .best-card .record-card-content h3 {
   color: #fff4d6;
 }
+
+.record-memo-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 7px 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  color: #9ba9bd;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.record-memo-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.record-memo-button.has-memo {
+  color: #79cbb5;
+}
+
+.record-memo-button.has-memo:hover {
+  color: #9ce6d1;
+  background: rgba(121, 203, 181, 0.08);
+}
+
+.memo-icon {
+  font-size: 0.95rem;
+}
+
+.memo-arrow {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+
+.record-memo-button:hover .memo-arrow {
+  transform: translateX(3px);
+}
+
+.memo-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.memo-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.memo-delete-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 9px 5px;
+
+  border: none;
+  background: transparent;
+
+  color: #bd7777;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.memo-delete-button:hover:not(:disabled) {
+  color: #f08080;
+}
+
+.memo-delete-button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.memo-delete-button span {
+  font-size: 1rem;
+}
+
 /* スマホ対応 */
 @media (max-width: 500px) {
   .record-card {

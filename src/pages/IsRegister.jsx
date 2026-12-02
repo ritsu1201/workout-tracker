@@ -10,7 +10,8 @@ export default function IsRegister() {
   const [isUserNameTaken, setIsUserNameTaken] = useState(false);
   const navigate = useNavigate();
   const { users, setUsers, setLoginUser } = useContext(UserContext);
-
+  const date = new Date();
+  const isRegisterDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   function userNameInput(e) {
     return setUserName(e.target.value.replace(/[ 　]/g, ""));
   }
@@ -73,6 +74,7 @@ export default function IsRegister() {
                   userId: crypto.randomUUID(),
                   userName,
                   password,
+                  isRegisterDate,
                 };
                 // Reactの再レンダリングを待たずに最新のusersを保存したいので変数に代入
                 const NewUsers = [...users, NewUser];

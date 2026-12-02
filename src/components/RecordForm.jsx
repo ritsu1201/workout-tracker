@@ -30,7 +30,6 @@ export default function RecordForm({
 
   return (
     <div className={`record-card ${isBest ? "best-card" : ""}`}>
-      {" "}
       {/* 上段：ラベルとメッセージ */}
       <div className="record-card-header">
         <span className="record-card-label">EXERCISE</span>

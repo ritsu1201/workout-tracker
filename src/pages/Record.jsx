@@ -24,15 +24,29 @@ export default function Record() {
       return item.name.includes(searchRecord);
     });
   }
-
-  const maxRecord = filteredRecords.reduce((max, now) => {
-    return Number(now.weight) > max ? Number(now.weight) : max;
-  }, 0);
-
-  const maxDate = filteredRecords.findLast((item) => {
-    return Number(item.weight) === maxRecord;
+  // 検索で一致した全記録の種目名だけの配列を作る
+  const filteredRecordsName = filteredRecords.map((record) => {
+    return record.name;
   });
+  // それらの種目名を重複しないようにする
+  const uniqueExerciseNames = new Set(filteredRecordsName);
 
+  const filteredName = [...uniqueExerciseNames];
+  // 検索で一致した種目ごとに処理を実行していく
+  const maxRecord = filteredName.map((name) => {
+    const exerciseRecords = filteredRecords.filter((item) => {
+      return name === item.name;
+    });
+    const maxWeight = exerciseRecords.reduce((max, now) => {
+      return Number(now.weight) > max ? Number(now.weight) : max;
+    }, 0);
+    const maxData = exerciseRecords.findLast((item) => {
+      return Number(item.weight) === maxWeight;
+    });
+
+    return maxData;
+  });
+  console.log(maxRecord);
   return (
     <main className="record-page">
       <div className="record-container">
@@ -88,23 +102,29 @@ export default function Record() {
               )}
             </div>
           </div>
-          {filteredRecords.length > 0 && searchRecord.trim() !== "" && (
-            <div className="record-max-card">
-              <div className="record-max-label">PERSONAL BEST</div>
+          {filteredRecords.length > 0 &&
+            searchRecord.trim() !== "" &&
+            maxRecord.map((item) => {
+              return (
+                <div className="record-max-card" key={item.id}>
+                  <div className="record-max-label">PERSONAL BEST</div>
+                  <div className="record-max-exercise-name">{item.name}</div>
+                  <div className="record-max-content">
+                    <div className="record-max-weight">
+                      <span className="record-max-number">{item.weight}</span>
+                      <span className="record-max-unit">kg</span>
+                    </div>
 
-              <div className="record-max-content">
-                <div className="record-max-weight">
-                  <span className="record-max-number">{maxRecord}</span>
-                  <span className="record-max-unit">kg</span>
+                    <div className="record-max-date">
+                      <span className="record-max-date-label">
+                        ACHIEVED DATE
+                      </span>
+                      <span className="record-max-date-value">{item.date}</span>
+                    </div>
+                  </div>
                 </div>
-
-                <div className="record-max-date">
-                  <span className="record-max-date-label">ACHIEVED DATE</span>
-                  <span className="record-max-date-value">{maxDate.date}</span>
-                </div>
-              </div>
-            </div>
-          )}
+              );
+            })}
           <div className="record-history-list">
             {filteredRecords.map((item) => {
               return <RecordCard key={item.id} item={item} />;

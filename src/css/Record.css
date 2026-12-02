@@ -317,6 +317,13 @@
   font-size: 15px;
   font-weight: 600;
 }
+.record-max-exercise-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin: 10px 0 16px;
+}
 
 @media (max-width: 480px) {
   .record-max-card {

@@ -4,6 +4,7 @@ import { UserContext } from "../context/UserContext";
 import { RecordContext } from "../context/RecordContext";
 import "../css/Form.css";
 import useLoginUserRecord from "../hooks/useLoginUserRecord";
+import useBestRecord from "../hooks/useBestRecord";
 
 export default function Form() {
   const [name, setName] = useState("");
@@ -19,6 +20,8 @@ export default function Form() {
   const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
   // カスタムフックで作成した全記録からloginUserの記録だけを抽出した記録
   const loginUserRecord = useLoginUserRecord();
+
+  const bestRecord = useBestRecord();
 
   const todayRecord = loginUserRecord.filter((record) => {
     return record.date === todayDate;
@@ -191,6 +194,7 @@ export default function Form() {
             weight={weight}
             todayRecord={todayRecord}
             todayDate={todayDate}
+            bestRecord={bestRecord}
           />
         </section>
       </div>
@@ -205,7 +209,7 @@ function Record({
   inputFocus,
   edit,
   todayRecord,
-  todayDate,
+  bestRecord,
 }) {
   return (
     <div className="record-list">
@@ -240,20 +244,11 @@ function Record({
               originalIndex < searchIndex
             );
           });
-          const sameExerciseRecords = loginUserRecord.filter((record) => {
-            return record.name === item.name;
+          // カスタムフックで取得した重量を更新したときに記録のみが入った配列に
+          // 今日追加した記録のidと一致する記録が１つでもあるかを確認
+          const isBest = bestRecord.some((record) => {
+            return item.id === record.id;
           });
-          let firstBestRecord = null;
-          // 最初の記録はベストにしたのでいので
-          if (sameExerciseRecords.length > 1) {
-            const maxWeight = sameExerciseRecords.reduce((max, now) => {
-              return Number(now.weight) > max ? Number(now.weight) : max;
-            }, 0);
-            firstBestRecord = sameExerciseRecords.findLast((record) => {
-              return Number(record.weight) === maxWeight;
-            });
-          }
-          const isBest = item.id === firstBestRecord?.id;
           return (
             <RecordForm
               key={item.id}

@@ -3,6 +3,7 @@ import { useContext, useState } from "react";
 import { RecordContext } from "../context/RecordContext";
 import "../css/RecordDetail.css";
 import MemoForm from "../components/MemoForm";
+import useBestRecord from "../hooks/useBestRecord";
 
 export default function RecordDetail() {
   const { recordId } = useParams();
@@ -18,6 +19,22 @@ export default function RecordDetail() {
     return setRep(e.target.value.replace(/[ 　]/g, ""));
   }
   const item = record.find((item) => item.id === recordId);
+
+  // Hooksは先に全部呼び出す
+  const [editMode, setEditMode] = useState(false);
+  const [name, setName] = useState(item?.name ?? "");
+  const [weight, setWeight] = useState(item?.weight ?? "");
+  const [rep, setRep] = useState(item?.rep ?? "");
+  const [modal, setModal] = useState(false);
+  const [text, setText] = useState(item?.memo ?? "");
+
+  const bestRecord = useBestRecord();
+
+  const isBest = item
+    ? bestRecord.some((record) => record.id === item.id)
+    : false;
+
+  // Hooksを呼び出した後に条件分岐
   if (!item) {
     return (
       <div className="detail-not-found">
@@ -26,13 +43,6 @@ export default function RecordDetail() {
       </div>
     );
   }
-
-  const [editMode, setEditMode] = useState(false);
-  const [name, setName] = useState(item.name);
-  const [weight, setWeight] = useState(item.weight);
-  const [rep, setRep] = useState(item.rep);
-  const [modal, setModal] = useState(false);
-  const [text, setText] = useState(item.memo);
   return (
     <main className="record-detail-page">
       <div className="record-detail-container">
@@ -51,6 +61,12 @@ export default function RecordDetail() {
         </div>
 
         <section className="detail-main-card">
+          {isBest && (
+            <div className="detail-best-badge">
+              <span>♛</span>
+              PERSONAL BEST
+            </div>
+          )}
           <div className="detail-card-top">
             <span className="detail-label">EXERCISE</span>
             <span className="detail-date">{item.date}</span>

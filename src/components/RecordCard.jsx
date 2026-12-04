@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import "../css/RecordCard.css";
-export default function RecordCard({ item }) {
+
+export default function RecordCard({ item, isBest }) {
   const navigate = useNavigate();
   //   文字列の日付をDateオブジェクトに変換
   const date = new Date(item.date);
@@ -9,10 +10,19 @@ export default function RecordCard({ item }) {
   const day = week[date.getDay()];
 
   return (
-    <div className="record-item" key={item.id}>
+    <div className={`record-item ${isBest ? "record-item-best" : ""}`}>
+      {/* 自己ベスト更新時のみ表示 */}
+      {isBest && (
+        <div className="record-best-badge">
+          <span className="record-best-icon">♛</span>
+          PERSONAL BEST
+        </div>
+      )}
+
       <div className="record-item-info">
-        <span className="record-item-label">EXERCISE</span>
+        <span className="record-item-label">WORKOUT / EXERCISE</span>
         <h3 className="record-item-name">{item.name}</h3>
+
         <div className="record-item-stats">
           <span className="record-item-weight">
             {item.weight}

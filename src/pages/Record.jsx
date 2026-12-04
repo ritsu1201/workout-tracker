@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import RecordCard from "../components/RecordCard";
 import "../css/Record.css";
 import useLoginUserRecord from "../hooks/useLoginUserRecord";
+import useBestRecord from "../hooks/useBestRecord";
 
 export default function Record() {
   const [searchRecord, setSearchRecord] = useState("");
@@ -47,6 +48,8 @@ export default function Record() {
     return maxData;
   });
   console.log(maxRecord);
+
+  const bestRecord = useBestRecord();
   return (
     <main className="record-page">
       <div className="record-container">
@@ -127,7 +130,10 @@ export default function Record() {
             })}
           <div className="record-history-list">
             {filteredRecords.map((item) => {
-              return <RecordCard key={item.id} item={item} />;
+              const isBest = bestRecord.some((record) => {
+                return record.id === item.id;
+              });
+              return <RecordCard key={item.id} item={item} isBest={isBest} />;
             })}
 
             {loginUserRecord.length > 0 && filteredRecords.length === 0 && (

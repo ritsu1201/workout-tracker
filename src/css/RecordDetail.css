@@ -338,7 +338,72 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
+.detail-main-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(133, 159, 192, 0.13);
+}
 
+/* BEST記録のカード */
+.detail-main-card:has(.detail-best-badge) {
+  border: 1px solid rgba(225, 183, 94, 0.55);
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(220, 169, 72, 0.14),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #26354b, #1b293e);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.2),
+    0 0 15px rgba(218, 174, 88, 0.08);
+}
+
+/* 上部のゴールドライン */
+.detail-main-card:has(.detail-best-badge)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b98a3e,
+    #ffe5a0,
+    #b98a3e,
+    transparent
+  );
+}
+
+/* BESTバッジ */
+.detail-best-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 7px 13px;
+  margin-bottom: 18px;
+
+  color: #f6d58b;
+  background: linear-gradient(135deg, #7d5720, #4c3920);
+
+  border: 1px solid rgba(255, 225, 160, 0.3);
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.detail-best-badge span {
+  font-size: 17px;
+  color: #ffe6a0;
+}
 /* スマホ */
 @media (max-width: 500px) {
   .record-detail-page {

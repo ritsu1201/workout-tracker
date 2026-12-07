@@ -216,9 +216,11 @@ export default function Account() {
         {/* 新しいパスワード設定 */}
         {newPasswordModal && (
           <PasswordForm
-            setProfileEdit={setProfileEdit}
-            setNewPasswordModal={setNewPasswordModal}
-            setPassword={setPassword}
+            onClose={() => {
+              setNewPasswordModal(false);
+              setProfileEdit(false);
+              setPassword("");
+            }}
           />
         )}
 

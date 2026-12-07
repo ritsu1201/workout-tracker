@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { useNavigate } from "react-router";
 import { UserContext } from "../context/UserContext";
 import "../css/login.css";
+import PasswordForm from "../components/PasswordForm";
 
 export default function Login() {
   const [userName, setUserName] = useState("");
@@ -10,6 +11,7 @@ export default function Login() {
   const [isAccountNotFound, setIsAccountNotFound] = useState(false);
   const navigate = useNavigate();
   const { users, setLoginUser } = useContext(UserContext);
+  const [passwordForm, setPasswordForm] = useState(false);
 
   function userNameInput(e) {
     return setUserName(e.target.value.replace(/[ 　]/g, ""));
@@ -23,7 +25,13 @@ export default function Login() {
     <main className="login-page">
       <div className="login-card">
         <Header />
-
+        {passwordForm && (
+          <PasswordForm
+            onClose={() => {
+              setPasswordForm(false);
+            }}
+          />
+        )}
         <div className="login-form">
           <div className="login-group">
             <label className="login-label">ユーザー名</label>
@@ -98,6 +106,13 @@ export default function Login() {
             </button>
           </div>
         </div>
+        <button
+          onClick={() => {
+            setPasswordForm(true);
+          }}
+        >
+          passwordを忘れた場合
+        </button>
       </div>
     </main>
   );

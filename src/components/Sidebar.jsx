@@ -51,18 +51,12 @@ export default function Sidebar({ open, setOpen }) {
             TRAINING FORM
           </NavLink>
 
-          <NavLink
-            to="/record"
-            onClick={() => setOpen(false)}
-          >
+          <NavLink to="/record" onClick={() => setOpen(false)}>
             <span className="sidebar-link-icon">▤</span>
             TRAINING RECORD
           </NavLink>
 
-          <NavLink
-            to="/account"
-            onClick={() => setOpen(false)}
-          >
+          <NavLink to="/account" onClick={() => setOpen(false)}>
             <span className="sidebar-link-icon">♙</span>
             ACCOUNT
           </NavLink>
@@ -72,10 +66,11 @@ export default function Sidebar({ open, setOpen }) {
           <button
             className="sidebar-logout"
             onClick={() => {
-              navigate("/");
               setLoginUser(null);
               localStorage.removeItem("LoginUser");
               setOpen(false);
+
+              window.location.replace(import.meta.env.BASE_URL);
             }}
           >
             <span className="sidebar-link-icon">↪</span>

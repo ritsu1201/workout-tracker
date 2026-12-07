@@ -3,12 +3,8 @@ import { UserContext } from "../context/UserContext";
 import "../css/PasswordForm.css";
 import { Eye, EyeOff } from "lucide-react";
 
-export default function PasswordForm({
-  setNewPasswordModal,
-  setProfileEdit,
-  setPassword,
-}) {
-  const { loginUser, setLoginUser } = useContext(UserContext);
+export default function PasswordForm({ onClose }) {
+  const { loginUser, setLoginUser, users, setUsers } = useContext(UserContext);
 
   const [newPassword, setNewPassword] = useState("");
   const [secondNewPassword, setSecondNewPassword] = useState("");
@@ -28,9 +24,7 @@ export default function PasswordForm({
   }
 
   function cancelPasswordChange() {
-    setNewPasswordModal(false);
-    setProfileEdit(false);
-    setPassword("");
+    onClose();
     setNewPassword("");
     setSecondNewPassword("");
     setPasswordConfirm(false);
@@ -69,8 +63,17 @@ export default function PasswordForm({
               <button
                 className="password-button password-button-primary"
                 onClick={() => {
-                  setLoginUser({ ...loginUser, password: newPassword });
+                  const updateUser = { ...loginUser, password: newPassword };
+                  setLoginUser(updateUser);
+                  setUsers(
+                    users.map((user) => {
+                      return user.userId === loginUser.userId
+                        ? updateUser
+                        : user;
+                    }),
+                  );
                   cancelPasswordChange();
+                  console.log(updateUser);
                 }}
               >
                 変更を保存する

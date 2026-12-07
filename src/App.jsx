@@ -20,8 +20,13 @@ export default function App() {
   const [loginUser, setLoginUser] = useState(() => {
     return JSON.parse(localStorage.getItem("LoginUser")) || null;
   });
+
   useEffect(() => {
-    if (loginUser === undefined) return;
+    localStorage.setItem("users", JSON.stringify(users));
+  }, [users]);
+
+  useEffect(() => {
+    if (loginUser === null) return;
     localStorage.setItem("LoginUser", JSON.stringify(loginUser));
   }, [loginUser]);
   return (

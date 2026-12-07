@@ -27,6 +27,7 @@ export default function Login() {
         <Header />
         {passwordForm && (
           <PasswordForm
+            userName={userName}
             onClose={() => {
               setPasswordForm(false);
             }}
@@ -107,11 +108,13 @@ export default function Login() {
           </div>
         </div>
         <button
+          className="login-forgot-button"
           onClick={() => {
             setPasswordForm(true);
           }}
         >
-          passwordを忘れた場合
+          <span>?</span>
+          パスワードを忘れた場合
         </button>
       </div>
     </main>

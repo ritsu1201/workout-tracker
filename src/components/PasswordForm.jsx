@@ -3,7 +3,7 @@ import { UserContext } from "../context/UserContext";
 import "../css/PasswordForm.css";
 import { Eye, EyeOff } from "lucide-react";
 
-export default function PasswordForm({ onClose }) {
+export default function PasswordForm({ onClose, userName }) {
   const { loginUser, setLoginUser, users, setUsers } = useContext(UserContext);
 
   const [newPassword, setNewPassword] = useState("");
@@ -14,6 +14,8 @@ export default function PasswordForm({ onClose }) {
 
   const [passwordMismatch, setPasswordMismatch] = useState(false);
   const [passwordConfirm, setPasswordConfirm] = useState(false);
+
+  const [userNotFound, setUserNotFound] = useState(false);
 
   function newPasswordInput(e) {
     setNewPassword(e.target.value.replace(/[ 　]/g, ""));
@@ -44,7 +46,11 @@ export default function PasswordForm({ onClose }) {
             <h2>CHANGE PASSWORD</h2>
 
             <p>このパスワードに変更しますか？</p>
-
+            {userNotFound && (
+              <p className="password-error">
+                ユーザー名が見つかりませんでした。
+              </p>
+            )}
             <div className="password-confirm-value">
               <span>NEW PASSWORD</span>
               <strong>{"•".repeat(newPassword.length)}</strong>
@@ -63,17 +69,37 @@ export default function PasswordForm({ onClose }) {
               <button
                 className="password-button password-button-primary"
                 onClick={() => {
-                  const updateUser = { ...loginUser, password: newPassword };
-                  setLoginUser(updateUser);
-                  setUsers(
-                    users.map((user) => {
-                      return user.userId === loginUser.userId
-                        ? updateUser
-                        : user;
-                    }),
-                  );
+                  if (loginUser !== null) {
+                    const updateUser = { ...loginUser, password: newPassword };
+                    setLoginUser(updateUser);
+                    setUsers(
+                      users.map((user) => {
+                        return user.userId === loginUser.userId
+                          ? updateUser
+                          : user;
+                      }),
+                    );
+                  } else {
+                    const changePasswordUser = users.find((user) => {
+                      return user.userName === userName;
+                    });
+                    if (changePasswordUser === undefined) {
+                      setUserNotFound(true);
+                      return;
+                    }
+                    const updateUser = {
+                      ...changePasswordUser,
+                      password: newPassword,
+                    };
+                    setUsers(
+                      users.map((user) => {
+                        return user.userId === changePasswordUser.userId
+                          ? updateUser
+                          : user;
+                      }),
+                    );
+                  }
                   cancelPasswordChange();
-                  console.log(updateUser);
                 }}
               >
                 変更を保存する

@@ -1,40 +1,778 @@
-/* ホームヘッダー */
-.home-header {
+/* ========================================
+   HOME PAGE
+======================================== */
+
+.home-page {
   width: 100%;
-  padding: 28px 32px;
-  margin-top: 24px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  margin-bottom: 24px;
+  min-height: 100%;
+  padding-bottom: 40px;
   box-sizing: border-box;
 }
-/* ヘッダーコンテンツ */
-.home-header__content {
+
+.home-workout {
+  position: relative;
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(59, 130, 246, 0.08),
+      transparent 55%
+    ),
+    #111c2d;
+  border: 1px solid rgba(91, 157, 235, 0.2);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+/* ========================================
+   GREETING
+======================================== */
+
+/* ========================================
+   SPECIAL WELCOME
+======================================== */
+
+.home-greeting {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 160px;
+  margin-bottom: 30px;
+  padding: 30px;
+  box-sizing: border-box;
+
+  /* 特別なブルー×パープル */
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(129, 140, 248, 0.22),
+      transparent 42%
+    ),
+    linear-gradient(125deg, #173b63 0%, #203b68 48%, #302f62 100%);
+
+  border: 1px solid rgba(129, 165, 255, 0.4);
+  border-radius: 20px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.2),
+    0 0 25px rgba(79, 110, 220, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  overflow: hidden;
+}
+
+/* 左側のアクセント */
+.home-greeting::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+
+  background: linear-gradient(to bottom, #60a5fa, #818cf8, #c4b5fd);
+
+  box-shadow: 0 0 18px rgba(129, 140, 248, 0.65);
+}
+
+/* 背景の光彩 */
+.home-greeting::after {
+  content: "";
+  position: absolute;
+  right: -65px;
+  bottom: -100px;
+  width: 220px;
+  height: 220px;
+
+  background: radial-gradient(
+    circle,
+    rgba(129, 140, 248, 0.16),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.home-greeting__content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-greeting__subtitle {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #a5c8ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.home-greeting__title {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.home-greeting__title span {
+  color: #a5c8ff;
+}
+
+.home-greeting__description {
+  margin: 0;
+
+  color: #c0d0eb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.home-greeting__decoration {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 68px;
+  height: 68px;
+  margin-left: 15px;
+
+  color: #c4b5fd;
+
+  background: rgba(165, 180, 252, 0.13);
+  border: 1px solid rgba(165, 180, 252, 0.3);
+  border-radius: 20px;
+
+  box-shadow:
+    0 0 25px rgba(129, 140, 248, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.home-greeting__decoration span {
+  font-size: 35px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .home-greeting {
+    min-height: 145px;
+    padding: 23px 20px;
+    margin-bottom: 22px;
+  }
+
+  .home-greeting__title {
+    font-size: 22px;
+  }
+
+  .home-greeting__description {
+    font-size: 13px;
+  }
+
+  .home-greeting__decoration {
+    width: 48px;
+    height: 48px;
+    margin-left: 8px;
+    border-radius: 14px;
+  }
+
+  .home-greeting__decoration span {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-greeting {
+    padding: 20px 16px;
+  }
+
+  .home-greeting__title {
+    font-size: 19px;
+  }
+
+  .home-greeting__decoration {
+    width: 40px;
+    height: 40px;
+  }
+} /* ========================================
+   TODAY'S GOAL
+======================================== */
+
+.home-goal {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 25px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(59, 130, 246, 0.17),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #1a304b, #13243a);
+  border: 1px solid rgba(91, 157, 235, 0.35);
+  border-radius: 18px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.home-goal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.home-goal__subtitle {
+  display: block;
+  margin-bottom: 8px;
+  color: #75aaff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.home-goal__title {
+  margin: 0;
+  color: #f1f5fb;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.home-goal__edit {
+  padding: 9px 17px;
+  color: #8ec1ff;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(91, 157, 235, 0.35);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.home-goal__edit:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+.home-goal__form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.home-goal__input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  color: #f1f5fb;
+  background: #0b1728;
+  border: 1px solid #30435d;
+  border-radius: 11px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.home-goal__input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.home-goal__input::placeholder {
+  color: #71839c;
+}
+
+.home-goal__save {
+  flex-shrink: 0;
+  padding: 0 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #347fe9, #2563eb);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  border-radius: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+  transition: 0.2s;
+}
+
+.home-goal__save:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.home-goal__save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.home-goal__display {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 15px;
+  background: rgba(59, 130, 246, 0.09);
+  border: 1px solid rgba(91, 157, 235, 0.2);
+  border-radius: 11px;
+}
+
+.home-goal__icon {
+  flex-shrink: 0;
+  font-size: 25px;
+}
+
+.home-goal__display p {
+  margin: 0;
+  color: #e5edf9;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   WORKOUT & RECORDS PANEL
+======================================== */
+
+.home-activity-panel {
+  position: relative;
+  width: 100%;
+  margin-bottom: 35px;
+  padding: 28px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(59, 130, 246, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #172941, #101d30);
+  border: 1px solid rgba(91, 157, 235, 0.32);
+  border-radius: 22px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ========================================
+   WORKOUT SEARCH
+======================================== */
+
+.home-workout__header {
+  margin-bottom: 22px;
+}
+
+.home-workout__subtitle {
+  display: block;
+  margin-bottom: 10px;
+  color: #75aaff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.home-workout__title {
+  margin: 0 0 12px;
+  color: #f1f5fb;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.home-workout__description {
+  margin: 0;
+  color: #91a2ba;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 検索フォーム */
+
+.home-search {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.home-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  color: #f1f5fb;
+  background: #0b1728;
+  border: 1px solid #30435d;
+  border-radius: 11px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.home-search__input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.home-search__input::placeholder {
+  color: #71839c;
+}
+
+.home-search__button {
+  flex-shrink: 0;
+  padding: 0 25px;
+  color: white;
+  background: linear-gradient(135deg, #347fe9, #2563eb);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  border-radius: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.home-search__button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.25);
+}
+
+.home-search__button:disabled {
+  color: #71839c;
+  background: #29394e;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   RECORDS HEADER
+======================================== */
+
+.home-records__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 38px;
+  margin-bottom: 25px;
+}
+
+.home-records__heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.home-records__accent {
+  flex-shrink: 0;
+  width: 5px;
+  height: 55px;
+  background: linear-gradient(to bottom, #60a5fa, #38bdf8, #5eead4);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+}
+
+.home-records__heading-text {
+  min-width: 0;
+}
+
+.home-records__subtitle {
+  display: block;
+  margin-bottom: 6px;
+  color: #75aaff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.home-records__heading h3 {
+  margin: 0;
+  color: #f1f5fb;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.home-records__count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  color: #83b7ff;
+  background: rgba(59, 130, 246, 0.13);
+  border: 1px solid rgba(91, 157, 235, 0.28);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+.home-records__all {
+  flex-shrink: 0;
+  padding: 8px 0 8px 8px;
+  color: #79b5ff;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.home-records__all:hover {
+  color: #b5d7ff;
+  transform: translateX(3px);
+}
+
+/* ========================================
+   RECORD LIST
+======================================== */
+
+.home-records {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  height: 300px;
+  min-height: 0;
+  padding: 32px 12px 14px !important;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(59, 130, 246, 0.13),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #172941, #0b1728);
+  border: 1px solid rgba(91, 157, 235, 0.38);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 25px rgba(0, 0, 0, 0.18);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 32px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* 挨拶タイトル */
-.home-header__title {
+.home-records::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 75px;
+  height: 4px;
+  background: linear-gradient(90deg, #60a5fa, #5eead4);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+  transform: translateX(-50%);
+}
+
+.home-records::-webkit-scrollbar {
+  display: none;
+}
+
+.home-records > .home-card:first-child {
+  margin-top: 12px;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.home-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  background: linear-gradient(145deg, #172941, #101d30);
+  border: 1px solid rgba(91, 157, 235, 0.25);
+  border-radius: 16px;
+}
+
+.home-empty__icon {
+  margin-bottom: 15px;
+  font-size: 35px;
+}
+
+.home-empty h3 {
+  margin: 0 0 10px;
+  color: #eaf2ff;
+  font-size: 17px;
+}
+
+.home-empty p {
   margin: 0;
-  font-size: 24px;
+  color: #91a2ba;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.home-empty__button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  color: white;
+  background: linear-gradient(135deg, #347fe9, #2563eb);
+  border: none;
+  border-radius: 9px;
   font-weight: 700;
-  color: #222222;
+  cursor: pointer;
 }
 
-/* メッセージ */
-.home-header__message {
-  margin: 0;
-  font-size: 14px;
-  color: #777777;
-  line-height: 1.6;
+.home-empty--small {
+  padding: 25px 15px;
 }
 
-/* 読み込み中 */
-.home-header__loading {
-  margin: 0;
-  font-size: 14px;
-  color: #777777;
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .home-workout {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .home-greeting {
+    min-height: 135px;
+    padding: 23px 20px;
+    margin-bottom: 22px;
+  }
+
+  .home-greeting__title {
+    font-size: 22px;
+  }
+
+  .home-greeting__description {
+    font-size: 13px;
+  }
+
+  .home-greeting__decoration {
+    width: 48px;
+    height: 48px;
+    margin-left: 8px;
+    border-radius: 14px;
+  }
+
+  .home-greeting__decoration span {
+    font-size: 26px;
+  }
+
+  .home-goal {
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+
+  .home-goal__title {
+    font-size: 19px;
+  }
+
+  .home-activity-panel {
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .home-workout__title {
+    font-size: 22px;
+  }
+
+  .home-workout__description {
+    font-size: 13px;
+  }
+
+  .home-search {
+    gap: 9px;
+  }
+
+  .home-search__input {
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .home-search__button {
+    padding: 0 18px;
+  }
+
+  .home-records__heading {
+    gap: 10px;
+  }
+
+  .home-records__heading h3 {
+    font-size: 17px;
+  }
+
+  .home-records__all {
+    font-size: 12px;
+  }
+
+  .home-records {
+    height: 280px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-workout {
+    padding: 15px;
+  }
+
+  .home-greeting {
+    padding: 20px 16px;
+  }
+
+  .home-greeting__title {
+    font-size: 19px;
+  }
+
+  .home-greeting__decoration {
+    width: 40px;
+    height: 40px;
+  }
+
+  .home-goal {
+    padding: 16px;
+  }
+
+  .home-activity-panel {
+    padding: 15px;
+  }
+
+  .home-goal__form {
+    gap: 8px;
+  }
+
+  .home-goal__input {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .home-goal__save {
+    padding: 0 15px;
+  }
+
+  .home-search__button {
+    padding: 0 14px;
+  }
 }

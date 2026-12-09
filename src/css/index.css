@@ -73,3 +73,18 @@ img {
   display: block;
   max-width: 100%;
 }
+
+
+/* =========================
+   Mobile input zoom prevention
+   iOS Safari zooms in when a focused form control
+   has a computed font size smaller than 16px.
+========================= */
+
+@media screen and (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

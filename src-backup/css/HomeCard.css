@@ -1,0 +1,162 @@
+/* トレーニング記録カード */
+.home-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  flex: 0 0 auto;
+
+  padding: 18px 20px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(59, 130, 246, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #1b2b43, #111e31);
+
+  border: 1px solid rgba(100, 150, 220, 0.22);
+  border-radius: 14px;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  scroll-snap-align: start;
+
+  transition: all 0.25s ease;
+}
+
+.home-card:hover {
+  border-color: rgba(96, 165, 250, 0.55);
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(59, 130, 246, 0.2),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #203550, #15263d);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 25px rgba(0, 0, 0, 0.25),
+    0 0 15px rgba(59, 130, 246, 0.07);
+}
+
+/* メインコンテンツ */
+.home-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* 種目名 */
+.home-card__name {
+  margin: 0;
+
+  color: #f1f5fb;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+
+  overflow-wrap: anywhere;
+}
+
+/* 記録 */
+.home-card__record {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+/* 重量 */
+.home-card__weight {
+  color: #65a8ff;
+  font-size: 35px;
+  font-weight: 850;
+  line-height: 1;
+
+  text-shadow: 0 0 18px rgba(74, 144, 255, 0.25);
+}
+
+.home-card__weight small {
+  margin-left: 5px;
+  color: #a9bfdc;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 掛け算記号 */
+.home-card__separator {
+  color: #7187a5;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* 回数 */
+.home-card__rep {
+  color: #f0f5fc;
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.home-card__rep small {
+  margin-left: 4px;
+  color: #a9bfdc;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 詳細ボタン */
+.home-card__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(103, 232, 189, 0.25);
+  border-radius: 12px;
+
+  background: rgba(52, 211, 153, 0.08);
+  color: #67e8bd;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.04);
+
+  transition: all 0.25s ease;
+}
+
+.home-card__arrow:hover {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: #67e8bd;
+  color: #a7f3d0;
+
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.18);
+
+  transform: translateX(3px);
+}

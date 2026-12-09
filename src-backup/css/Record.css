@@ -1,0 +1,375 @@
+/* ページ全体 */
+.record-page {
+  min-height: 100vh;
+  padding: 50px 30px;
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+.record-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* ページヘッダー */
+.record-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 55px;
+}
+
+.record-page-subtitle {
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.record-page-header h1 {
+  margin: 12px 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.record-page-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* 新規記録ボタン */
+.record-add-button {
+  padding: 13px 20px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.record-add-button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* 記録一覧 */
+.record-history {
+  padding-top: 28px;
+  border-top: 1px solid #29374d;
+}
+
+.record-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.record-history-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.record-history-header span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 記録カード一覧 */
+.record-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* =========================
+   検索エリア
+========================= */
+
+.record-search-area {
+  margin-bottom: 28px;
+}
+
+.record-search-description {
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* 検索ボックス */
+.record-search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0 18px;
+
+  background-color: #172235;
+  border: 1px solid #334155;
+  border-radius: 50px;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.record-search-box:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.record-search-icon {
+  color: #60a5fa;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.record-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #f1f5f9;
+  font-size: 14px;
+}
+
+.record-search-input::placeholder {
+  color: #64748b;
+}
+
+/* 検索文字クリアボタン */
+.record-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  background-color: #334155;
+  border: none;
+  border-radius: 50%;
+
+  color: #cbd5e1;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.record-search-clear:hover {
+  background-color: #475569;
+  color: white;
+}
+
+/* =========================
+   記録件数
+========================= */
+
+.record-count {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.record-count strong {
+  margin-right: 4px;
+  color: #60a5fa;
+  font-size: 18px;
+}
+
+/* =========================
+   記録なし・検索結果なし
+========================= */
+
+.record-empty {
+  position: relative;
+  padding: 65px 20px;
+  text-align: center;
+
+  background: linear-gradient(135deg, #172235, #111c2e);
+
+  border: 1px solid #29374d;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* 上部のアクセントライン */
+.record-empty::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 70px;
+  height: 2px;
+
+  background: #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+}
+
+/* ラベル */
+.record-empty-label {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  color: #60a5fa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+/* 見出し */
+.record-empty h3 {
+  margin: 0;
+
+  color: #f1f5f9;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* 説明 */
+.record-empty p {
+  margin: 12px 0 0;
+
+  color: #64748b;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* PERSONAL BEST */
+.record-max-card {
+  margin: 24px 0;
+  padding: 22px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #202b38, #111820);
+  color: #fff;
+}
+
+.record-max-label {
+  margin-bottom: 18px;
+  color: #8fa9bd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.record-max-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.record-max-weight {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.record-max-number {
+  color: #72d6b0;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.record-max-unit {
+  color: #a8b8c5;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.record-max-date {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: right;
+}
+
+.record-max-date-label {
+  color: #8fa9bd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.record-max-date-value {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.record-max-exercise-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin: 10px 0 16px;
+}
+
+@media (max-width: 480px) {
+  .record-max-card {
+    padding: 18px;
+  }
+
+  .record-max-number {
+    font-size: 34px;
+  }
+}
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .record-search-description {
+    font-size: 12px;
+  }
+
+  .record-search-input {
+    font-size: 13px;
+  }
+
+  .record-empty {
+    padding: 40px 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .record-page {
+    padding: 35px 16px;
+  }
+
+  .record-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .record-page-header h1 {
+    font-size: 27px;
+  }
+
+  .record-add-button {
+    width: 100%;
+  }
+
+  .record-history {
+    padding-top: 22px;
+  }
+}

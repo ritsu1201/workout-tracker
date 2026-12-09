@@ -1,0 +1,247 @@
+/* 記録カード全体 */
+.record-item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 116px;
+  padding: 22px 20px;
+  margin-bottom: 14px;
+
+  background: linear-gradient(125deg, #23334b, #19263b);
+  border: 1px solid rgba(133, 159, 192, 0.13);
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  transition: 0.2s ease;
+  overflow: hidden;
+}
+
+/* 通常カードのホバー */
+.record-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(105, 157, 220, 0.35);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.2);
+}
+
+/* 自己ベストカード */
+.record-item-best {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(220, 169, 72, 0.13),
+      transparent 42%
+    ),
+    linear-gradient(125deg, #26354b, #1b293e);
+
+  border: 1px solid rgba(225, 183, 94, 0.48);
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.18),
+    0 0 12px rgba(218, 174, 88, 0.06),
+    inset 0 1px 0 rgba(255, 225, 160, 0.08);
+}
+
+/* BESTカード上部のゴールドライン */
+.record-item-best::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b98a3e,
+    #ffe5a0,
+    #b98a3e,
+    transparent
+  );
+}
+
+/* BESTバッジ */
+.record-best-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 12px 6px;
+
+  color: #f6d58b;
+  background: linear-gradient(135deg, #7d5720, #4c3920);
+
+  border-left: 1px solid rgba(255, 225, 160, 0.25);
+  border-bottom: 1px solid rgba(255, 225, 160, 0.25);
+  border-bottom-left-radius: 10px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.record-best-icon {
+  font-size: 15px;
+  line-height: 1;
+  color: #ffe6a0;
+}
+
+/* 左側の情報 */
+.record-item-info {
+  min-width: 0;
+}
+
+.record-item-label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #8294ad;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.record-item-name {
+  margin: 0 0 12px;
+
+  color: #f0f4fa;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* 重量・回数 */
+.record-item-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.record-item-weight {
+  color: #72adff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.record-item-weight small,
+.record-item-rep small {
+  margin-left: 4px;
+  color: #9eacc0;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.record-item-rep {
+  color: #e0e8f3;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.record-item-divider {
+  margin-right: 4px;
+  color: #778ba5;
+}
+
+/* BESTカードの重量をゴールドにする */
+.record-item-best .record-item-weight {
+  color: #f2ce7c;
+  text-shadow: 0 0 12px rgba(242, 206, 124, 0.2);
+}
+
+/* 右側の情報 */
+.record-item-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.record-item-date {
+  color: #91a1b6;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.record-item-date span {
+  margin-left: 3px;
+}
+
+/* 詳細ボタン */
+.record-detail-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 15px;
+
+  color: #e3ebf7;
+  background: linear-gradient(135deg, #344761, #2a3b53);
+
+  border: 1px solid rgba(154, 180, 211, 0.13);
+  border-radius: 9px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.record-detail-button span {
+  font-size: 15px;
+  transition: transform 0.2s ease;
+}
+
+/* 詳細ボタンのホバー */
+.record-detail-button:hover {
+  background: linear-gradient(135deg, #405a7a, #324963);
+  border-color: rgba(130, 176, 231, 0.4);
+}
+
+.record-detail-button:hover span {
+  transform: translateX(3px);
+}
+
+/* BESTカードのボタン */
+.record-item-best .record-detail-button {
+  border-color: rgba(218, 177, 98, 0.2);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+  .record-item {
+    padding: 21px 15px;
+    min-height: 110px;
+  }
+
+  .record-item-name {
+    font-size: 14px;
+  }
+
+  .record-item-weight {
+    font-size: 19px;
+  }
+
+  .record-detail-button {
+    padding: 9px 11px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .record-item-date {
+    font-size: 9px;
+  }
+}
